@@ -10,7 +10,7 @@ your balls mine. Nothing in the game files is changed; turning it off puts every
 
 - **60 perks and shop items** in 4 perk tiers plus 2 shop markets, all paid for with in-game pixels.
   Prices scale with your income, so they stay meaningful early and late.
-- **Loadout slots**: perks you switch on take a slot (7 to start, up to 8 more buyable), so you build a loadout
+- **Loadout slots**: perks you switch on take a slot (5 to start, up to 8 more buyable), so you build a loadout
   instead of turning everything on.
 - **Unlocks and tiers**: each perk is unlocked once with pixels; higher tiers open as you unlock lower ones,
   find treasures (golden/silver pixels) and clear more of the world.
