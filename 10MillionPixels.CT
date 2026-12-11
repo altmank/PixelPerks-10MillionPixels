@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"10 Million Pixels - Pixel Perks (enable first; in-game menu = F8)"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+-- Data-write sidecar, no code patches. Logic: mpx.lua. Overlay: menu\bin\MpxMenu3.dll (IMGUI).
+-- Perks and shop items must be unlocked (in the overlay, or MPX.unlock(name)).
+local s = getSettings("PixelPerks")
+local function has(d) local f = d and d ~= "" and io.open(d .. "mpx.lua", "r"); if f then f:close(); return true end end
+local d = s.Value["dir"]
+if not has(d) then d = (os.getenv("USERPROFILE") or "") .. "\\Documents\\PixelPerks\\" end
+if not has(d) then
+  local o = createOpenDialog(); o.Title = "Pixel Perks: select mpx.lua in the folder you unzipped"; o.Filter = "mpx.lua|mpx.lua"
+  if not o.execute() then error("Pixel Perks: mpx.lua not selected") end
+  d = o.FileName:match("^(.*[\\/])"); o.destroy()
+end
+s.Value["dir"] = d; MPX_DIR = d
+dofile(d .. "mpx.lua")
+MPX.bind()
+local ok, err = pcall(MPX.menu)
+if not ok then print("[MPX] in-game menu unavailable: " .. tostring(err)) end
+local t = createTimer(nil, false); t.Interval = 300
+t.OnTimer = function(s) s.destroy(); pcall(function() getAddressList().reinterpretAddresses() end) end
+t.Enabled = true
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.shutdown() end
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>101</ID>
+          <Description>"READOUTS (live)"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>102</ID>
+              <Description>"Pixels banked (editable)"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>mpxPixels</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>103</ID>
+              <Description>"Pixels left in the world"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>mpxPixelsLeft</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>104</ID>
+              <Description>"Pixels per second"</Description>
+              <VariableType>Float</VariableType>
+              <Address>mpxPerSec</Address>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>105</ID>
+          <Description>"PERKS (toggles; locked ones refuse - unlock in the overlay)"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>106</ID>
+              <Description>"I  Overclock - balls 20% faster"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("overclock") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("overclock") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>107</ID>
+              <Description>"I  Shrapnel - splash +1 pixel"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("shrapnel") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("shrapnel") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>108</ID>
+              <Description>"I  Compound Interest - +1% of bank every 30 s"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("interest") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("interest") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>109</ID>
+              <Description>"I  Tides - speed swells +/-15% on a 2 min wave"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("tides") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("tides") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>110</ID>
+              <Description>"I  Buyer's Rebate - 10% of purchases back after 20 s"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("rebate") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("rebate") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>111</ID>
+              <Description>"I  Equipped Focus - equipped colour +20% speed, +1 damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("focus") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("focus") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>112</ID>
+              <Description>"II  Quick Recall - recall cooldown -33% (min 5 s)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("quickrecall") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("quickrecall") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>113</ID>
+              <Description>"II  Plague Bloom - poison spreads +1"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("plague") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("plague") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>114</ID>
+              <Description>"II  Static Storm - lightning +50%"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("storm") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("storm") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>115</ID>
+              <Description>"II  Favoured Colour - random ball x2 damage, 60 s of every 2 min"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("favoured") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("favoured") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>116</ID>
+              <Description>"II  Loyalty - held ball gains up to +30% damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("loyalty") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("loyalty") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>117</ID>
+              <Description>"II  Lucky Seven - every 7th purchase refunded"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("lucky") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("lucky") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>118</ID>
+              <Description>"II  Colour Identities - each colour gets a signature bonus"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("identity") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("identity") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>119</ID>
+              <Description>"III  Hot Streak - out-mine your average for up to +30% speed/+50% dmg"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("heat") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("heat") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>120</ID>
+              <Description>"III  Golden Echo - treasure found = 30 s frenzy"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("echo") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("echo") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>121</ID>
+              <Description>"III  Aftershock - treasure found = shake + 15 s splash"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("aftershock") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("aftershock") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>122</ID>
+              <Description>"III  Golden Haste - treasure break cinematic -60%"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("haste") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("haste") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>123</ID>
+              <Description>"III  Milestones - bonus every 1% cleared"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("milestones") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("milestones") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>124</ID>
+              <Description>"III  Night Shift - 22:00-06:00 speed and poison bonus"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("nightshift") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("nightshift") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>125</ID>
+              <Description>"III  Kill Chain - rising 10 s windows stack speed (excl. Hot Streak)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("chain") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("chain") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>126</ID>
+              <Description>"III  Treasure Bloom - treasure = 20 s ability boost (excl. Golden Echo)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("bloom") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("bloom") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>127</ID>
+              <Description>"IV  Endgame Momentum - damage up to +50% past 50% cleared"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("rubberband") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("rubberband") end
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>128</ID>
+              <Description>"IV  Merged Mastery - golden/silver +1 damage per ability"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if not MPX.on("mastery") then error(MPX.lastNotice) end
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if MPX then MPX.off("mastery") end
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>129</ID>
+          <Description>"SHOP (costs pixels, scales with your bank)"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>130</ID>
+              <Description>"Mystery Box - 5%  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("mystery")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>131</ID>
+              <Description>"Frenzy Draught - 8%: 45 s +40% speed, +50% damage  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("frenzy")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>132</ID>
+              <Description>"Demolition Charge - 6%: 40 s +3 splash  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("demolition")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>133</ID>
+              <Description>"Vault Bond - 25%: returns 130% after 3 min  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("vault")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>134</ID>
+              <Description>"Thunderhead - 7%: 30 s double lightning  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("thunderhead")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>135</ID>
+              <Description>"Miasma - 7%: 30 s poison +2 spreads  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("miasma")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>136</ID>
+              <Description>"Bounty Contract - 10%: next treasure pays 4x  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("bounty")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>137</ID>
+              <Description>"Double or Nothing - 15%: out-mine your last minute, win 2x  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("wager")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>138</ID>
+              <Description>"Divination - 20%: direction to nearest treasure  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("divination")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>139</ID>
+              <Description>"Recall Rally - 30 s half recall cooldown, +1 capacity  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("rally")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>140</ID>
+              <Description>"Insurance Policy - 5 min: lost wager / dud box pays half back  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("insurance")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>141</ID>
+              <Description>"Contract Board - accept the current contract (free)  (tick to buy)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.buy("contracts")
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- re-arm
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>142</ID>
+          <Description>"SANDBOX"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>143</ID>
+              <Description>"Unlock everything (skips progression)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+MPX.unlockAll()
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- permanent; delete mpx-unlocks.txt to reset
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>144</ID>
+              <Description>"Treasure Map - list every hidden treasure (spoilers; tick to show)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+showMessage(MPX.compass())
+[DISABLE]
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+</CheatTable>
